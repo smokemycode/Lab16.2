@@ -10,3 +10,11 @@
 - When to use each: REST for one data source and simple, stable needs. GraphQL for complex or changing data and many data sources. You can also use both.
 - One thing that surprised me: GraphQL has subscriptions for real-time updates built in. REST needs extra setup for that.
 
+## Article 2: Is GraphQL Better Than REST? A Comparison (Tailcall)
+
+- Endpoints: REST uses many URLs, like `GET /users/123`, `GET /users/123/posts` and `GET /posts/123/comments`. GraphQL uses one endpoint for queries and mutations.
+- Under-fetching example: getting a user and their posts takes 2 REST requests. GraphQL gets both in 1 query.
+- Caching: REST uses normal HTTP caching (ETags, cache-control headers). GraphQL caching is harder because every query can be different, so it needs field-level or custom caching.
+- Trade-off: GraphQL moves complexity to the client, which has to write the queries and handle the data shape that comes back.
+- When to use each: REST for simple or public APIs. GraphQL for many frontend clients with different needs, UIs that change often, or complex connected data.
+- One thing that surprised me: the article suggests a hybrid, where GraphQL combines data from several sources and REST still handles the business logic.
