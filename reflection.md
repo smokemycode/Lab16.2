@@ -1,0 +1,5 @@
+# Lab 16.2 Reflection — API Flexibility Analysis
+
+## 1. Over-fetching and Under-fetching
+
+In a REST API, every endpoint returns a fixed shape of data that the server decides ahead of time. Over-fetching happens when that shape holds more than the client needs: a page that only shows burger names still receives the price, ingredients and calories for every item from `/burgers`. Under-fetching is the opposite problem. One endpoint does not hold enough, so the client has to make more round trips, such as calling `/users/123` and then `/users/123/posts` just to show a user with their posts. Both waste bandwidth and slow the page, especially on mobile networks. GraphQL addresses this by letting the client write a query that names the exact fields it wants, including nested, related data. A query like `burgers { name }` returns only names, and one query can ask for a user's name, email, posts and comments together, so the response matches what the screen needs in a single request.
